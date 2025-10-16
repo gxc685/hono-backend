@@ -1,5 +1,8 @@
 {
   "compilerOptions": {
+    "target": "es2015", // 或更高版本如 es2020, esnext
+    "module": "commonjs",
+    "lib": ["es2015", "dom"], // 添加 es2015 库支持
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx",
     "resolveJsonModule": true,

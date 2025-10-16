@@ -62,7 +62,7 @@ PORT=3000
 LOG_LEVEL=info
 
 # 数据库配置
-DATABASE_URL=postgresql://postgres:password@postgres:5432/hono_db
+DATABASE_URL=postgresql://postgres:postgres@postgres:5432/hono_db
 
 # JWT 配置 (生产环境请使用强密钥)
 JWT_SECRET=your-super-secret-production-jwt-key

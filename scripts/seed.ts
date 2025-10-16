@@ -8,55 +8,63 @@ async function seed() {
   try {
     console.log('🌱 开始数据库种子初始化...')
 
-    // 检查是否已存在管理员用户
-    const existingAdmin = await db.query.users.findFirst({
-      where: (users, { eq }) => eq(users.role, 'admin'),
-    })
+    // 管理员用户（幂等插入）
+    const adminPlain = 'admin123'
+    const adminFeHash = await hashPassword(adminPlain)
+    const adminHash = await argon2.hash(adminFeHash)
 
-    if (existingAdmin) {
+    const [adminUser] = await db.insert(users)
+      .values({
+        username: 'admin',
+        password: adminHash,
+        name: '系统管理员',
+        phone: '13800000000',
+        role: 'admin',
+        status: 'active',
+      })
+      .onConflictDoNothing({ target: users.username })
+      .returning()
+
+    if (adminUser) {
+      console.log('✅ 管理员用户创建成功:', {
+        id: adminUser.id,
+        username: adminUser.username,
+        name: adminUser.name,
+        role: adminUser.role,
+      })
+    }
+    else {
       console.log('✅ 管理员用户已存在，跳过创建')
-      return
     }
 
-    // 创建管理员用户
-    const feHashPassword = await hashPassword('admin123')
-    const hashedPassword = await argon2.hash(feHashPassword)
+    // 测试用户（幂等插入）
+    const testPlain = '123456'
+    const testFeHash = await hashPassword(testPlain)
+    const testHash = await argon2.hash(testFeHash)
 
-    const adminUser = await db.insert(users).values({
-      username: 'admin',
-      password: hashedPassword,
-      name: '系统管理员',
-      phone: '13800000000',
-      role: 'admin',
-      status: 'active',
-    }).returning()
+    const [testUser] = await db.insert(users)
+      .values({
+        username: 'test',
+        password: testHash,
+        name: '测试用户',
+        phone: '13800138000',
+        role: 'user',
+        status: 'active',
+      })
+      .onConflictDoNothing({ target: users.username })
+      .returning()
 
-    console.log('✅ 管理员用户创建成功:', {
-      id: adminUser[0].id,
-      username: adminUser[0].username,
-      name: adminUser[0].name,
-      role: adminUser[0].role,
-    })
-
-    // 创建测试用户
-    const feTestPassword = await hashPassword('123456')
-    const testPassword = await argon2.hash(feTestPassword)
-
-    const testUser = await db.insert(users).values({
-      username: 'test',
-      password: testPassword,
-      name: '测试用户',
-      phone: '13800138000',
-      role: 'user',
-      status: 'active',
-    }).returning()
-
-    console.log('✅ 测试用户创建成功:', {
-      id: testUser[0].id,
-      username: testUser[0].username,
-      name: testUser[0].name,
-      role: testUser[0].role,
-    })
+    if (testUser) {
+      console.log('✅ 测试用户创建成功:', {
+        id: testUser.id,
+        username: testUser.username,
+        name: testUser.name,
+        role: testUser.role,
+      })
+    }
+    else {
+      console.log('✅ 测试用户已存在，跳过创建')
+    }
 
     console.log('🎉 数据库种子初始化完成！')
     console.log('\n📋 默认用户信息:')

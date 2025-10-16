@@ -7,7 +7,7 @@ services:
       - '3000:3000'
     environment:
       - NODE_ENV=production
-      - DATABASE_URL=postgresql://postgres:password@postgres:5432/hono_db
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/hono_db
       - JWT_SECRET=your-super-secret-production-jwt-key
       - RATE_LIMIT_MAX=100
       - LOG_LEVEL=info
@@ -45,7 +45,7 @@ services:
     environment:
       POSTGRES_DB: hono_db
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: postgres
     ports:
       - '5432:5432'
     volumes:

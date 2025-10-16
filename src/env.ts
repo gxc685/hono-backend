@@ -24,6 +24,8 @@ const EnvSchema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET 至少需要32个字符'),
   RATE_LIMIT_MAX: z.coerce.number().min(1).max(10000).default(100),
   API_PREFIX: z.string().default(''),
+  SERVICE_NAME: z.string().min(1).default('hono-backend-starter'),
+  CORS_ORIGIN: z.string().min(1).default('*'),
 })
 
 export type Env = z.infer<typeof EnvSchema>

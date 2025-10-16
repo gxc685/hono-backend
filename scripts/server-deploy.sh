@@ -60,11 +60,11 @@ if [ -f ".env.production" ]; then
     cp .env.production $DEPLOY_DIR/
 else
     echo "⚠️  警告: 未找到 .env.production 文件，将使用默认配置"
-    cat > $DEPLOY_DIR/.env.production << EOF
+cat > $DEPLOY_DIR/.env.production << EOF
 NODE_ENV=production
 PORT=3000
 LOG_LEVEL=info
-DATABASE_URL=postgresql://postgres:password@postgres:5432/hono_db
+DATABASE_URL=postgresql://postgres:postgres@postgres:5432/hono_db
 JWT_SECRET=your-super-secret-production-jwt-key-change-this
 RATE_LIMIT_MAX=100
 EOF
