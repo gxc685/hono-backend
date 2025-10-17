@@ -132,18 +132,47 @@ bun run deploy:server
 ## 项目结构
 
 ```
-src/
-├── app.ts              # 应用主文件
-├── index.ts            # 入口文件
-├── env.ts              # 环境变量配置
-├── db/                 # 数据库相关
-│   ├── index.ts        # 数据库连接
-│   ├── schema.ts       # 数据库模式
-│   └── schemas/        # 表结构定义
-├── lib/                # 工具库
-├── middlewares/        # 中间件
-├── routes/             # 路由
-└── utils/              # 工具函数
+├─ apps/
+│  ├─ site/                # Nuxt 应用（SSR/SSG）
+│  │  ├─ app/              # Nuxt 3 约定目录
+│  │  │  ├─ components/    # 自动导入组件
+│  │  │  ├─ pages/         # 文件路由（SEO 页面）
+│  │  │  ├─ layouts/       # 布局模板
+│  │  │  ├─ composables/   # 组合式函数
+│  │  │  ├─ middleware/    # 路由中间件
+│  │  │  └─ plugins/       # Nuxt 插件
+│  │  ├─ public/           # 静态资源
+│  │  ├─ server/           # Nuxt Server API（可选）
+│  │  └─ nuxt.config.ts    # Nuxt 配置
+│  │
+│  ├─ admin/               # Vue SPA（后台管理）
+│  │  ├─ src/
+│  │  │  ├─ app/           # 应用壳（layout、主题、i18n）
+│  │  │  ├─ entities/      # 领域实体（types、stores）
+│  │  │  ├─ features/      # 业务特性模块（RBAC、审计等）
+│  │  │  ├─ pages/         # 路由页面
+│  │  │  ├─ shared/        # 通用（hooks、utils、guards）
+│  │  │  └─ main.ts
+│  │  └─ vite.config.ts
+│  │
+│  └─ api/                 # Hono 应用（统一 API 服务）
+│     ├─ src/
+│     │  ├─ index.ts       # 入口/适配器（Node/Bun/Workers）
+│     │  ├─ routes/        # 路由（按域/版本）
+│     │  ├─ middlewares/   # 认证、限流、日志
+│     │  ├─ services/      # 业务逻辑
+│     │  ├─ db/            # ORM、迁移（Drizzle/Prisma）
+│     │  └─ utils/
+│     └─ wrangler.toml     # 若部署到 CF Workers
+│
+├─ packages/
+│  ├─ shared/              # 公共 types、Zod schemas、API DTO、工具
+│  ├─ ui/                  # Vue 组件库（Nuxt & Admin 共享）
+│  └─ config/              # tsconfig、eslint、commitlint 等
+│
+├─ .github/workflows/ci.yml
+├─ package.json
+└─ pnpm-workspace.yaml
 ```
 
 ## 详细文档
